@@ -4,8 +4,23 @@
 -- But : créer le compte développeuse GUNTER_YALDA pour la gestion des trajets,
 --       avec TS_GUNTER comme tablespace par défaut et un quota de 50 Mo.
 -- À exécuter avec le compte DBA_GUNTER.
+SET DEFINE ON
+SET VERIFY OFF
 
-CREATE USER GUNTER_YALDA
-    IDENTIFIED BY "Esig01"
-    DEFAULT TABLESPACE TS_GUNTER
-    QUOTA 50M ON TS_GUNTER;
+DECLARE
+    v_existe NUMBER;
+BEGIN
+    SELECT COUNT(*) INTO v_existe
+    FROM dba_users
+    WHERE username = 'GUNTER_YALDA';
+
+    IF v_existe = 0 THEN
+        EXECUTE IMMEDIATE q'[
+            CREATE USER GUNTER_YALDA
+                IDENTIFIED BY "Esig01"
+                DEFAULT TABLESPACE TS_GUNTER
+                QUOTA 50M ON TS_GUNTER
+        ]';
+    END IF;
+END;
+/
