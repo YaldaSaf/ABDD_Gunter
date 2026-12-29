@@ -24,9 +24,18 @@ FROM GUNTER_YALDA.TRAJET t
 JOIN GUNTER_YALDA.NOTE n 
     ON n.ID_NOTE = t.ID_NOTE;
 
+-- Préparer l'affichage des adresses et conserver leurs coordonnées.
+CREATE OR REPLACE VIEW V_ADRESSES_AFFICHAGE AS
+SELECT ID_ADRESSE,
+       TRIM(TRIM(RUE_ADRESSE) || ' ' || TRIM(NO_ADRESSE)) AS LIGNE_RUE,
+       TRIM(TRIM(CP_ADRESSE) || ' ' || TRIM(LOCALITE_ADRESSE)) AS LIGNE_LOCALITE,
+       ID_PAYS,
+       TRIM(COORDONNEES_ADRESSE) AS COORDONNEES
+FROM GUNTER_YALDA.ADRESSE;
+
 -- Vérifier que la vue existe et qu'elle est valide.
 SELECT object_name, status
 FROM user_objects
 WHERE object_type = 'VIEW'
-  AND object_name IN('V_TRAJETS_A_FACTURER','V_EVALUATIONS_TRAJETS')
+  AND object_name IN('V_TRAJETS_A_FACTURER','V_EVALUATIONS_TRAJETS','V_ADRESSES_AFFICHAGE')
 ORDER BY object_name;
