@@ -18,7 +18,7 @@ BEGIN
     IF v_existe = 0 THEN
         EXECUTE IMMEDIATE q'[
             CREATE TABLE NOTE (
-                ID_NOTE   CHAR(32) NOT NULL,
+                ID_NOTE   NUMBER NOT NULL,
                 DESC_NOTE CHAR(32),
                 CONSTRAINT PK_NOTE PRIMARY KEY (ID_NOTE)
             )
@@ -54,8 +54,8 @@ BEGIN
     IF v_existe = 0 THEN
         EXECUTE IMMEDIATE q'[
             CREATE TABLE ADRESSE (
-                ID_ADRESSE           CHAR(32) NOT NULL,
-                ID_PAYS              CHAR(32),
+                ID_ADRESSE           NUMBER NOT NULL,
+                ID_PAYS              NUMBER,
                 RUE_ADRESSE          CHAR(32),
                 NO_ADRESSE           CHAR(32),
                 CP_ADRESSE           CHAR(32),
@@ -74,9 +74,9 @@ BEGIN
     IF v_existe = 0 THEN
         EXECUTE IMMEDIATE q'[
             CREATE TABLE OBTENTION (
-                ID_CHAUFFEUR  CHAR(32) NOT NULL,
-                ID_TYPEPERMIS CHAR(32) NOT NULL,
-                ID_PAYS       CHAR(32) NOT NULL,
+                ID_CHAUFFEUR  NUMBER NOT NULL,
+                ID_TYPEPERMIS NUMBER NOT NULL,
+                ID_PAYS       NUMBER NOT NULL,
                 DATEOBTENTION CHAR(32),
                 CONSTRAINT PK_OBTENTION PRIMARY KEY (
                     ID_CHAUFFEUR, ID_TYPEPERMIS, ID_PAYS
@@ -93,11 +93,11 @@ BEGIN
     IF v_existe = 0 THEN
         EXECUTE IMMEDIATE q'[
             CREATE TABLE TRAJET (
-                ID_TRAJET              CHAR(32) NOT NULL,
-                ID_NOTE                CHAR(32),
-                ID_CHAUFFEUR           CHAR(32),
-                ID_RESERVATION         CHAR(32),
-                ID_VEHICULE            CHAR(32),
+                ID_TRAJET              NUMBER NOT NULL,
+                ID_NOTE                NUMBER,
+                ID_CHAUFFEUR           NUMBER,
+                ID_RESERVATION         NUMBER,
+                ID_VEHICULE            NUMBER,
                 HEURE_TRAJET           CHAR(32),
                 DISTANCE_TRAJET        CHAR(32),
                 DATEFACTURATION_TRAJET CHAR(32),
