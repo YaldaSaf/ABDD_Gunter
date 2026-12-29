@@ -1,0 +1,30 @@
+SCRIPTS DE JOEL POUR LA BASE DE YALDA (projet GUNTER, 29.12.2026)
+
+AVANT : tes scripts doivent deja etre passes, surtout
+05f_Harmoniser_Identifiants_YALDA.sql (les ID en NUMBER).
+
+DANS SQL DEVELOPER : ouvre chaque fichier avec Fichier > Ouvrir,
+choisis la bonne connexion en haut a droite, puis F5.
+
+Ordre  Fichier                              Connexion
+-----  -----------------------------------  -------------
+  1    1_Compte_GUNTER_DEV2.sql             DBA_GUNTER
+         (demande un mot de passe : choisis-le, puis cree
+          une connexion GUNTER_DEV2 avec ce mot de passe)
+  2    2_Droits_de_Yalda_vers_Joel.sql      GUNTER_YALDA
+  3    3_joel\3_LANCER_JOEL.sql             GUNTER_DEV2
+         (lance tout seul les autres fichiers du dossier 3_joel)
+  4    4_Vues_Joel_schema_commun.sql        ADMIN_GUNTER
+  5    5_FK_de_Yalda_vers_Joel.sql          GUNTER_YALDA
+         (relie tes tables aux miennes)
+
+RESULTAT ATTENDU
+  Etape 3 : FK_RESERVATION_ADRESSE et FK_RESERVATION_ADRESSE_ARR creees.
+  Etape 4 : 6 vues VALID.
+  Etape 5 : 5 cles etrangeres ENABLED.
+  Un message ATTENTION = une cle n'a pas pu etre creee : envoie-le-moi.
+
+BON A SAVOIR
+  - Rien n'est supprime. Tout peut etre relance.
+  - Aucun mot de passe n'est ecrit dans les fichiers.
+  - La partie d'Andrea n'est pas encore dedans.
