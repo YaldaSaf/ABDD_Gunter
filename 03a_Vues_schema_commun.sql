@@ -1,0 +1,21 @@
+-- Projet ABDD Gunter — Point 3a : vues du schéma commun
+-- Date : 29.12.2026
+-- Auteure : Yalda Safazada
+-- But : lister les trajets à traiter par le service facturation.
+-- À exécuter avec ADMIN_GUNTER après le droit de lecture sur TRAJET.
+
+CREATE OR REPLACE VIEW V_TRAJETS_A_FACTURER AS
+SELECT ID_TRAJET,
+       ID_RESERVATION,
+       ID_CHAUFFEUR,
+       ID_VEHICULE,
+       DISTANCE_TRAJET
+FROM GUNTER_YALDA.TRAJET
+WHERE TRIM(DISTANCE_TRAJET) IS NOT NULL
+  AND TRIM(DATEFACTURATION_TRAJET) IS NULL;
+
+-- Vérifier que la vue existe et qu'elle est valide.
+SELECT object_name, status
+FROM user_objects
+WHERE object_type = 'VIEW'
+  AND object_name = 'V_TRAJETS_A_FACTURER';
