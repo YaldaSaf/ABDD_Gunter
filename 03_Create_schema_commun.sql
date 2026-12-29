@@ -1,3 +1,10 @@
+-- Projet ABDD Gunter — Point 3 : création du schéma commun
+-- Date : 29.12.2026
+-- Auteure : Yalda Safazada
+-- But : créer ADMIN_GUNTER et lui donner les droits de connexion
+--       et de création des vues communes.
+-- À exécuter avec le compte DBA_GUNTER.
+
 DROP USER ADMIN_GUNTER;
 
 -- USER SQL
