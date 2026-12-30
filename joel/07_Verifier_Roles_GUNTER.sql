@@ -1,4 +1,6 @@
 -- Projet : GUNTER - ABDD 
+-- Auteure : Yalda Safazada
+-- Date :  31.12.2026
 -- Vérification des privilèges des rôles
 -- 4 rôles différents minimum pour toute l'équipe 
 -- avec au moins un privilège système (CREATE TABLE, SESSION) et un privilège sur un object dans chacun
