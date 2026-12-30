@@ -7,10 +7,12 @@
 -- Prerequis : 1_Compte_GUNTER_DEV2.sql, et 05f de Yalda (ID en NUMBER)
 -- Reexecutable : un GRANT peut etre relance sans probleme
 
--- lire les adresses
-GRANT SELECT     ON ADRESSE TO GUNTER_DEV2;
--- creer la cle etrangere
+-- Lire les adresses via le rôle développeur de Joel.
+GRANT SELECT ON ADRESSE TO ROLE_DEV_JOEL;
+
+-- Permettre au compte de Joel de créer ses clés étrangères.
 GRANT REFERENCES ON ADRESSE TO GUNTER_DEV2;
+
 
 -- Attendu : ID_ADRESSE de type NUMBER. Si c'est CHAR : lancer d'abord le 05f.
 SELECT table_name, column_name, data_type

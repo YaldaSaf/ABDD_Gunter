@@ -6,15 +6,18 @@
 -- Reexecutable : un GRANT deja donne peut etre relance sans probleme
 -- Andrea : a ajouter quand son compte existera dans cette base.
 
--- Yalda : lecture, et droit de creer des cles etrangeres vers mes tables
--- ADRESSE, OBTENTION -> PAYS
-GRANT SELECT, REFERENCES ON PAYS        TO GUNTER_YALDA;
--- OBTENTION -> TYPEPERMIS
-GRANT SELECT, REFERENCES ON TYPEPERMIS  TO GUNTER_YALDA;
--- TRAJET -> VEHICULE
-GRANT SELECT, REFERENCES ON VEHICULE    TO GUNTER_YALDA;
--- TRAJET -> RESERVATION
-GRANT SELECT, REFERENCES ON RESERVATION TO GUNTER_YALDA;
+-- Yalda : lecture via son rôle et droit de créer les clés étrangères.
+GRANT SELECT ON PAYS TO ROLE_DEV_YALDA;
+GRANT REFERENCES ON PAYS TO GUNTER_YALDA;
+
+GRANT SELECT ON TYPEPERMIS TO ROLE_DEV_YALDA;
+GRANT REFERENCES ON TYPEPERMIS TO GUNTER_YALDA;
+
+GRANT SELECT ON VEHICULE TO ROLE_DEV_YALDA;
+GRANT REFERENCES ON VEHICULE TO GUNTER_YALDA;
+
+GRANT SELECT ON RESERVATION TO ROLE_DEV_YALDA;
+GRANT REFERENCES ON RESERVATION TO GUNTER_YALDA;
 
 -- Schema commun : lecture + droit de redonner l'acces (pour ses vues)
 -- (donne directement a l'utilisateur : une vue ne peut pas utiliser
